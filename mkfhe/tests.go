@@ -34,7 +34,7 @@ func newParties(op *MKOperator, K int) ([]*CGSWKey, []*MKEncryptor, error) {
 	entors := make([]*MKEncryptor, K)
 	for i := range keys {
 		var err error
-		if keys[i], err = TernaryCGSWKey(op.R, K, HW); err != nil {
+		if keys[i], err = TernaryCGSWKey(op.RFull, K, HW); err != nil {
 			return nil, nil, err
 		}
 		if entors[i], err = NewMKEncryptor(keys[i], 3.2, op); err != nil {
@@ -51,7 +51,7 @@ func VectorGadgetProdTest(testID int) error {
 		return err
 	}
 	// 원본은 K 성분짜리 키 하나로 암호화합니다.
-	key, err := TernaryCGSWKey(op.R, K, HW)
+	key, err := TernaryCGSWKey(op.RFull, K, HW)
 	if err != nil {
 		return err
 	}
